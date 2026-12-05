@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-en: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --base-font-size: 18px;
+
+    /* Shared Semantic Palette (Light) */
+    --color-navy: #12304A;
+    --color-navy-hover: #0D2438;
+    --color-petrol: #0F766E;
+    --color-petrol-hover: #0B5D57;
+    --color-mint-tint: #E4F4F1;
+    --color-confirmed: #26734D;
+    --color-confirmed-hover: #1E5D3E;
+    --color-confirmed-bg: #EBF7F0;
+    --color-clarify: #8A570F;
+    --color-clarify-bg: #FEF6E8;
+    --color-urgent: #B91C1C;
+    --color-urgent-bg: #FEF2F2;
+    --color-surface-canvas: #F5F8FB;
+    --color-surface-card: #FFFFFF;
+
+    --contour-blue: #12304A;
+    --contour-petrol: #0F766E;
+    --contour-teal: #14B8A6;
+  }
+
+  html[data-text-scale="normal"] {
+    --base-font-size: 18px;
+  }
+
+  html[data-text-scale="large"] {
+    --base-font-size: 20px;
+  }
+
+  html[data-text-scale="xlarge"] {
+    --base-font-size: 22px;
+  }
+
+  html {
+    font-size: var(--base-font-size);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-ar);
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-en);
+  }
+
+  body {
+    background-color: var(--color-surface-canvas);
+    color: var(--color-navy);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  html.dark {
+    --color-navy: #E6F0F8;
+    --color-navy-hover: #1D4568;
+    --color-petrol: #2DD4BF;
+    --color-petrol-hover: #5EEAD4;
+    --color-mint-tint: #103235;
+    --color-confirmed: #4ADE80;
+    --color-confirmed-hover: #22C55E;
+    --color-confirmed-bg: #102D20;
+    --color-clarify: #FBBF24;
+    --color-clarify-bg: #332308;
+    --color-urgent: #F87171;
+    --color-urgent-bg: #3A1215;
+    --color-surface-canvas: #091826;
+    --color-surface-card: #0F2336;
+
+    --contour-blue: #38BDF8;
+    --contour-petrol: #2DD4BF;
+    --contour-teal: #5EEAD4;
+  }
+
+  html.dark body {
+    background-color: var(--color-surface-canvas);
+    color: var(--color-navy);
+  }
+
+  /* Clear accessible focus ring */
+  *:focus-visible {
+    outline: 3px solid #0F766E;
+    outline-offset: 2px;
+  }
+
+  html.dark *:focus-visible {
+    outline-color: #2DD4BF;
+  }
+}
+
+/* Smooth dual-speed topographic contour drift (compositor transform-only) */
+@keyframes contour-glide-primary-sm {
+  0% {
+    transform: translate3d(-16px, 10px, 0);
+  }
+  50% {
+    transform: translate3d(16px, -10px, 0);
+  }
+  100% {
+    transform: translate3d(-16px, 10px, 0);
+  }
+}
+
+@keyframes contour-glide-secondary-sm {
+  0% {
+    transform: translate3d(14px, -9px, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 11px, 0);
+  }
+  100% {
+    transform: translate3d(14px, -9px, 0);
+  }
+}
+
+@keyframes contour-glide-primary-md {
+  0% {
+    transform: translate3d(-24px, 14px, 0);
+  }
+  50% {
+    transform: translate3d(24px, -14px, 0);
+  }
+  100% {
+    transform: translate3d(-24px, 14px, 0);
+  }
+}
+
+@keyframes contour-glide-secondary-md {
+  0% {
+    transform: translate3d(20px, -12px, 0);
+  }
+  50% {
+    transform: translate3d(-20px, 16px, 0);
+  }
+  100% {
+    transform: translate3d(20px, -12px, 0);
+  }
+}
+
+.contour-layer-primary {
+  animation: contour-glide-primary-sm 16s cubic-bezier(0.42, 0, 0.58, 1) -3.2s infinite;
+  will-change: transform;
+}
+
+.contour-layer-secondary {
+  animation: contour-glide-secondary-sm 21s cubic-bezier(0.42, 0, 0.58, 1) -7.5s infinite;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .contour-layer-primary {
+    animation-name: contour-glide-primary-md;
+  }
+
+  .contour-layer-secondary {
+    animation-name: contour-glide-secondary-md;
+  }
+}
+
+/* Freeze composition immediately in place when stopped or OS prefers reduced motion */
+.reduce-motion .contour-layer-primary,
+.reduce-motion .contour-layer-secondary {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion-override="active"]) .contour-layer-primary,
+  html:not([data-motion-override="active"]) .contour-layer-secondary {
+    animation-play-state: paused !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
